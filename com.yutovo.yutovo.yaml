@@ -43,7 +43,7 @@ modules:
       - type: git
         url: https://github.com/denprog/yutovo-logger.git
         tag: v1.0.8
-        commit: af0b9e7360a37b77b65283c0159cce3cb8ec1312
+        commit: b6767606ecd926b7c595eddc888fbcd03240b983
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
@@ -101,8 +101,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/denprog/yutovo-calculator.git
-        tag: v1.7.1
-        commit: 2778c0193621c35b8b0ed1547225d25a5749ee7a
+        tag: v2.0.1
+        commit: b366054dc09e7a37b65302022e099dd91c4b5f23
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
@@ -132,9 +132,6 @@ modules:
       env:
         YUTOVO_DEPLOY: /app
         LIBRARY_PATH: /app/lib
-      # calculator_solver.cpp needs several GB per g++ instance; even -j2 OOMs (exit 137)
-      # on the 4-core buildbot runner, so compile strictly one TU at a time. -g0 disables
-      # the runner-injected -g: debug info is stripped at export anyway.
       cxxflags: -g0
       make-args:
         - -j1
@@ -142,7 +139,7 @@ modules:
       - type: git
         url: https://github.com/denprog/yutovo-solver.git
         tag: v1.4.1
-        commit: e43a4ef7c1738c9563c05321cac918fb5fcf8bd4
+        commit: 21b72e222a3f795e07793285866227024279ef18
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
@@ -209,8 +206,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/denprog/yutovo-editor.git
-        tag: v1.8.1
-        commit: f567e7cdef92be67d34315ea22913a08afc9486c
+        tag: v2.0.1
+        commit: d717f0ec57ffaf9b7ddcc1452597c67a2fc34044
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
@@ -221,8 +218,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/denprog/yutovo-library.git
-        tag: v1.2.1
-        commit: 388d79f15bcc7dd060c7e949af583e3fed95a726
+        tag: v1.3.1
+        commit: dde41d8d7bc8ca7592bc6d5ad0d60d0cdf968b02
     build-commands:
       - cd $FLATPAK_BUILDER_BUILDDIR
       - ./make_library.sh /app/bin ZIP
@@ -236,8 +233,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/denprog/yutovo-desktop.git
-        tag: v1.8.1
-        commit: b8241d7072884f96e812f3f47906c681c1ad0b3e
+        tag: v2.0.1
+        commit: f60b6efd9cb64d04b0ae61598f068d39cbb36de4
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
