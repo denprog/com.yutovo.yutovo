@@ -98,6 +98,9 @@ modules:
     build-options:
       env:
         YUTOVO_DEPLOY: /app
+      cxxflags: -g0
+      make-args:
+        - -j1
     sources:
       - type: git
         url: https://github.com/denprog/yutovo-calculator.git
@@ -208,8 +211,6 @@ modules:
         url: https://github.com/denprog/yutovo-editor.git
         tag: v2.0.1
         commit: d717f0ec57ffaf9b7ddcc1452597c67a2fc34044
-    make-args:
-      - -j8
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
